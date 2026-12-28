@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b4e"><title>بوابة الخدمات الجامعية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark">ج</div><div><b>بوابة الخدمات الجامعية</b><small>نظام متابعة المعاملات الرقمية</small></div></div><div class="topright"><span class="demo">نسخة تجريبية</span><button id="reset" class="ghost">إعادة ضبط البيانات</button></div></header>
+<main class="wrap">
+<section class="hero"><div><span class="eyebrow">التحول الرقمي للخدمات الجامعية</span><h1>خدماتك الجامعية… أسهل وأسرع</h1><p>قدّم معاملتك إلكترونيًا، تابع مراحلها، واعرف آخر تحديث من مكان واحد.</p><div class="hero-tags"><span>متابعة لحظية</span><span>رقم مرجعي</span><span>سجل إجراءات</span></div></div><div class="hero-art"><div class="art-card"><div class="art-icon">▤</div><strong>طلبك في أمان</strong><small>كل خطوة موثقة</small><div class="progress"><i></i></div></div></div></section>
+<div class="rolebar"><div><b>مساحة العمل</b><small>اختر الواجهة لعرض النموذج التجريبي</small></div><nav><button class="role active" data-role="student">الطالب</button><button class="role" data-role="employee">الموظف</button><button class="role" data-role="admin">الإدارة</button></nav></div>
+<section id="student" class="screen active">
+<div class="heading"><div><h2>مرحبًا بك في خدمات الطالب</h2><p>قدّم طلبًا جديدًا أو تابع معاملتك الحالية.</p></div><span class="tag">واجهة الطالب</span></div>
+<div class="cols">
+<form id="newRequest" class="card"><div class="cardhead"><div class="symbol">＋</div><div><h3>إنشاء طلب جديد</h3><p>املأ البيانات التالية لبدء معاملتك</p></div></div>
+<label>اسم الطالب<input name="name" required placeholder="الاسم بالكامل"></label><label>الرقم الجامعي<input name="code" required placeholder="مثال: 2026001"></label>
+<label>الخدمة المطلوبة<select name="service" required><option value="">اختر الخدمة</option><option>بيان درجات</option><option>إفادة قيد</option><option>شهادة تخرج</option><option>مراجعة بيانات</option></select></label>
+<label>تفاصيل الطلب<textarea name="details" rows="3" placeholder="أي تفاصيل إضافية (اختياري)"></textarea></label><button class="primary">إرسال الطلب <span>←</span></button><div id="createMsg" class="msg"></div></form>
+<div class="card"><div class="cardhead"><div class="symbol blue">⌕</div><div><h3>متابعة طلب برقم مرجعي</h3><p>اكتب الرقم المرجعي لمعرفة آخر حالة</p></div></div><div class="trackline"><input id="trackCode" placeholder="مثال: UNI-12345678"><button id="track" class="outline">بحث</button></div><div id="trackResult" class="placeholder">ستظهر تفاصيل الطلب وسجل المتابعة هنا.</div></div>
+</div>
+<div class="card listcard"><div class="listhead"><div><h3>طلباتي الأخيرة</h3><p>الطلبات المحفوظة في هذا المتصفح</p></div><button class="linkbtn" data-refresh>تحديث القائمة ↻</button></div><div id="studentList" class="items"></div></div>
+</section>
+<section id="employee" class="screen"><div class="heading"><div><h2>مكتب مراجعة الطلبات</h2><p>استعرض الطلبات وحدّث الحالة وسجّل الملاحظات.</p></div><span class="tag">واجهة الموظف</span></div><div class="card"><div class="listhead"><div><h3>صندوق الوارد</h3><p>جميع الطلبات المسجلة على هذا المتصفح</p></div><button class="linkbtn" data-refresh>تحديث ↻</button></div><div id="employeeList" class="items"></div></div></section>
+<section id="admin" class="screen"><div class="heading"><div><h2>لوحة مؤشرات الإدارة</h2><p>متابعة حجم المعاملات وتوزيعها حسب الحالة.</p></div><span class="tag">لوحة الإدارة</span></div><div id="stats" class="stats"></div><div class="card"><div class="listhead"><div><h3>كل المعاملات</h3><p>نظرة عامة على الطلبات وحالاتها</p></div><button class="linkbtn" data-refresh>تحديث ↻</button></div><div id="adminList" class="items"></div></div></section>
+<footer><b>بوابة الخدمات الجامعية الرقمية</b><span>نموذج توضيحي لأغراض العرض والاختبار — لا تستخدم بيانات حقيقية</span></footer>
+</main><div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>
