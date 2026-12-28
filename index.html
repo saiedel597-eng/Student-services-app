@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام الخدمات الجامعية</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brand-icon">🎓</div><div><b>نظام الخدمات الجامعية</b><small>بوابتك الرقمية للخدمات الأكاديمية</small></div></div><div id="userArea"></div></header>
+<main class="container">
+<section id="loginView" class="login-wrap">
+ <div class="login-art"><div class="big-icon">🎓</div><h1>الخدمات الجامعية<br>بخطوات رقمية</h1><p>قدّم طلبك، تابع حالته، وتواصل مع الإدارة من مكان واحد.</p><div class="login-points"><span>✓ متابعة الطلبات</span><span>✓ إجراءات واضحة</span><span>✓ سجل زمني للتحديثات</span></div></div>
+ <form id="loginForm" class="login-card"><h2>تسجيل الدخول</h2><p class="muted">أدخل بيانات حسابك للمتابعة</p><label>البريد الإلكتروني<input name="email" type="email" required placeholder="name@university.edu"></label><label>كلمة المرور<input name="password" type="password" required placeholder="••••••••••"></label><button class="btn primary full">دخول إلى البوابة</button><div id="loginError" class="error"></div><div class="demo-box"><b>حسابات تجريبية</b><p>طالب: student@university.test / Student123!</p><p>موظف: employee@university.test / Employee123!</p><p>إدارة: admin@university.test / Admin123!</p></div></form>
+</section>
+<section id="appView" class="hidden">
+ <div class="page-heading"><div><h1 id="welcomeTitle">مرحبًا</h1><p id="roleDescription" class="muted"></p></div><span class="live-pill">● النظام يعمل</span></div>
+ <nav id="navTabs" class="tabs"></nav>
+ <section id="studentPanel" class="role-panel hidden">
+  <div class="stats" id="studentStats"></div>
+  <div class="two-col">
+   <form id="newRequestForm" class="card"><div class="card-title"><div><h2>تقديم طلب جديد</h2><p>اختر الخدمة وأدخل الملاحظات اللازمة.</p></div><span class="title-icon">＋</span></div>
+    <label>نوع الخدمة<select name="service" required><option value="بيان درجات">بيان درجات</option><option value="إفادة قيد">إفادة قيد</option><option value="شهادة تخرج">شهادة تخرج</option></select></label>
+    <label>ملاحظات إضافية<textarea name="notes" rows="4" maxlength="1000" placeholder="اكتب أي تفاصيل تساعد في مراجعة الطلب..."></textarea></label>
+    <button class="btn primary">إرسال الطلب</button><div id="requestMessage" class="message"></div>
+   </form>
+   <div class="card tracking-card"><div class="card-title"><div><h2>متابعة طلب برقم مرجعي</h2><p>أدخل الرقم الذي حصلت عليه بعد التقديم.</p></div><span class="title-icon">⌕</span></div><form id="trackForm" class="inline-form"><input name="reference" required placeholder="UNI-20261227-XXXXX"><button class="btn secondary">بحث</button></form><div id="trackResult"></div></div>
+  </div>
+  <div class="card"><div class="card-title"><div><h2>طلباتي</h2><p>جميع المعاملات المقدمة من حسابك.</p></div><button class="btn secondary" onclick="loadStudent()">تحديث ↻</button></div><div id="myRequests" class="table-wrap"></div></div>
+ </section>
+ <section id="employeePanel" class="role-panel hidden">
+  <div class="stats" id="employeeStats"></div>
+  <div class="card"><div class="card-title"><div><h2>إدارة الطلبات</h2><p>مراجعة بيانات الطلب وتحديث حالته وإضافة ملاحظة للطالب.</p></div><button class="btn secondary" onclick="loadEmployee()">تحديث ↻</button></div><div id="employeeRequests" class="table-wrap"></div></div>
+  <div class="card"><h2>تحديث المعاملة</h2><form id="updateForm" class="update-grid"><label>الرقم المرجعي<input name="reference" required placeholder="UNI-..."></label><label>الحالة الجديدة<select name="status"><option value="review">قيد المراجعة</option><option value="needs_info">مطلوب استكمال البيانات</option><option value="completed">مكتمل وجاهز</option><option value="rejected">مرفوض</option></select></label><label class="wide">ملاحظة للطالب<textarea name="note" rows="2" maxlength="1000" placeholder="اكتب توضيحًا يظهر للطالب..."></textarea></label><button class="btn primary">حفظ التحديث</button></form><div id="employeeMessage" class="message"></div></div>
+ </section>
+ <section id="adminPanel" class="role-panel hidden">
+  <div class="stats" id="adminStats"></div>
+  <div class="two-col">
+   <div class="card"><h2>توزيع حالات الطلبات</h2><div id="statusBreakdown"></div></div>
+   <div class="card"><h2>إدارة المستخدمين</h2><p class="muted">إنشاء حساب طالب أو موظف أو مدير نظام.</p><form id="userForm" class="user-form"><label>الاسم<input name="name" required maxlength="100"></label><label>البريد الإلكتروني<input name="email" type="email" required></label><label>كلمة المرور<input name="password" type="password" minlength="10" required></label><label>نوع الحساب<select name="role"><option value="student">طالب</option><option value="employee">موظف</option><option value="admin">مدير نظام</option></select></label><label>الرقم الجامعي (للطالب)<input name="universityId"></label><button class="btn primary">إنشاء الحساب</button></form><div id="userMessage" class="message"></div></div>
+  </div>
+  <div class="card"><div class="card-title"><div><h2>سجل المعاملات</h2><p>نظرة إدارية على الطلبات وآخر تحديثاتها.</p></div><button class="btn secondary" onclick="loadAdmin()">تحديث ↻</button></div><div id="adminRequests" class="table-wrap"></div></div>
+  <div class="card"><h2>حسابات النظام</h2><div id="usersTable" class="table-wrap"></div></div>
+ </section>
+</section>
+<div id="toast" class="toast"></div>
+</main>
+<footer>© نظام الخدمات الجامعية · نسخة تشغيل تجريبية</footer>
+<script src="/app.js"></script>
+</body></html>
